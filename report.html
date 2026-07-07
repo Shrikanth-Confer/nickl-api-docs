@@ -25,13 +25,14 @@
  .group-h{color:var(--blue)}
  .callout{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-left:4px solid var(--green);border-radius:11px;padding:14px 18px;margin:14px 0;font-size:14px}
  /* security */
- .sec{background:#1c0d0d;border:1px solid #5c2626;border-radius:11px;padding:14px 18px;margin:12px 0;list-style:none}
- .sec li{padding:10px 0;border-bottom:1px solid #3d1f1f} .sec li:last-child{border-bottom:none}
- .sev-badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px;margin-right:6px;vertical-align:middle}
- .sev-critical{background:var(--red);color:#fff} .sev-high{background:#b62324;color:#fff} .sev-medium{background:var(--yellow);color:#000}
+ .sec{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:8px;margin:12px 0;list-style:none}
+ .sec li{padding:12px 14px;margin:5px 0;background:var(--panel2);border-radius:8px;border-left:4px solid var(--muted);color:var(--ink);font-size:14px}
+ .sec li.sev-critical{border-left-color:var(--red)} .sec li.sev-high{border-left-color:#f0883e} .sec li.sev-medium{border-left-color:var(--yellow)}
+ .sev-badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:5px;margin-right:8px;vertical-align:middle;color:#fff}
+ .sev-badge.sev-critical{background:var(--red)} .sev-badge.sev-high{background:#c2410c} .sev-badge.sev-medium{background:var(--yellow);color:#141414}
  .vtag{font-size:10px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:6px} .vtag-yes{background:rgba(63,185,80,.15);color:var(--green);border:1px solid #2a5} .vtag-no{background:#21262d;color:var(--muted);border:1px solid var(--line)}
  .sec-note{font-size:12px;color:var(--muted);margin-top:3px;margin-left:2px}
- .sec code{background:rgba(0,0,0,.5);color:#fff;border-color:rgba(255,255,255,.25)}
+ .sec code{background:var(--code);color:#e6edf3;border:1px solid var(--line)}
  /* repo cards */
  details.repo{background:var(--panel);border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}
  details.repo[open]{border-color:var(--blue)}
