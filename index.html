@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pyromartinc Repository API Documentation</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f1117; color: #e1e4e8; line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        h1 { font-size: 2.5rem; color: #58a6ff; margin-bottom: 0.5rem; }
+        .subtitle { color: #8b949e; margin-bottom: 2rem; }
+        h2 { font-size: 1.5rem; color: #f0f6fc; margin: 2rem 0 1rem; border-bottom: 1px solid #21262d; padding-bottom: 0.5rem; }
+        h3 { color: #7ee787; margin: 1.5rem 0 0.5rem; }
+        .summary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .repo-card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 1.5rem; transition: border-color 0.2s; }
+        .repo-card:hover { border-color: #58a6ff; }
+        .repo-card h3 { margin-top: 0; }
+        .repo-card .meta { color: #8b949e; font-size: 0.875rem; margin: 0.5rem 0; }
+        .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+        .badge-high { background: #da3633; color: #fff; }
+        .badge-medium { background: #d29922; color: #fff; }
+        .badge-low { background: #238636; color: #fff; }
+        .badge-none { background: #30363d; color: #8b949e; }
+        .stats { display: flex; gap: 2rem; margin: 2rem 0; }
+        .stat { text-align: center; }
+        .stat .num { font-size: 2rem; font-weight: 700; color: #58a6ff; }
+        .stat .label { color: #8b949e; font-size: 0.875rem; }
+        .security { background: #1c0d0d; border: 1px solid #da3633; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+        .security h3 { color: #da3633; }
+        .footer { color: #8b949e; font-size: 0.875rem; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #21262d; }
+        a { color: #58a6ff; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #21262d; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🔥 Pyromartinc API Documentation</h1>
+    <p class="subtitle">Complete API endpoint audit and documentation for all 20 repositories in the pyromartinc GitHub organization</p>
+    
+    <div class="stats">
+        <div class="stat"><div class="num">20</div><div class="label">Repositories</div></div>
+        <div class="stat"><div class="num">119+</div><div class="label">API Entities</div></div>
+        <div class="stat"><div class="num">300+</div><div class="label">Endpoint Variations</div></div>
+        <div class="stat"><div class="num">7</div><div class="label">API-Bearing Repos</div></div>
+    </div>
+
+    <div class="security">
+        <h3>⚠️ Security Findings</h3>
+        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+            <li>Admin backdoor in pyromart: <code>admin.php?let_me_2332jsd&amp;user_id=N</code> auto-logs in as any user</li>
+            <li>Stripe test key hardcoded in Nickl.IQ source (<code>sk_test_...</code>)</li>
+            <li>Hardcoded API credentials in VendorApp and CustomerApp</li>
+            <li>Zero authentication on all Express.js apps (AEPTFGV2, AEP-TFG, Nickl.IQ)</li>
+            <li>Raw SQL debug endpoints exposed in AEP-TFG (<code>/debug/*</code>)</li>
+            <li>CORS set to <code>origin: "*"</code> on all Express apps</li>
+        </ul>
+    </div>
+
+    <h2>Repository Index</h2>
+    <div class="summary-grid">
+        <div class="repo-card"><h3><a href="repos/pyromart/index.html">pyromart</a> <span class="badge badge-high">HIGH</span></h3><p class="meta">PHP / CS-Cart · 1.1 GB · 119+ entities · 300+ endpoints</p><p>Core e-commerce platform with REST API, Smart App API, GraphQL, and Storefront REST API.</p></div>
+        <div class="repo-card"><h3><a href="repos/aeptfgv2/index.html">AEPTFGV2</a> <span class="badge badge-medium">MEDIUM</span></h3><p class="meta">Express.js + Vite · 2.1 MB · 24 endpoints</p><p>Investor-founder matching platform with deck analysis and credits.</p></div>
+        <div class="repo-card"><h3><a href="repos/aep-tfg/index.html">AEP-TFG</a> <span class="badge badge-medium">MEDIUM</span></h3><p class="meta">Express.js + Prisma · 2.2 MB · 18 endpoints</p><p>Earlier investor-founder matching with progression tracking.</p></div>
+        <div class="repo-card"><h3><a href="repos/nickl-iq/index.html">Nickl.IQ</a> <span class="badge badge-medium">MEDIUM</span></h3><p class="meta">Express.js + Stripe · 1.8 MB · 8 endpoints</p><p>SKU analytics with Stripe subscription management.</p></div>
+        <div class="repo-card"><h3><a href="repos/pyromart-products/index.html">Pyromart-Products</a> <span class="badge badge-low">LOW</span></h3><p class="meta">Django REST · 636 KB · 3 endpoints</p><p>Firework product management Django REST API.</p></div>
+        <div class="repo-card"><h3><a href="repos/galaxy-dash/index.html">GalaxyDash</a> <span class="badge badge-low">LOW</span></h3><p class="meta">Express.js · 1.1 MB · 2 endpoints</p><p>Dashboard scaffold with boilerplate endpoints.</p></div>
+        <div class="repo-card"><h3><a href="repos/builder-quantum-haven/index.html">builder-quantum-haven</a> <span class="badge badge-low">LOW</span></h3><p class="meta">Express.js · 1.5 MB · 2 endpoints</p><p>Dashboard scaffold with boilerplate endpoints.</p></div>
+        <div class="repo-card"><h3><a href="repos/lzb-dashboard-web/index.html">LZB-Dashboard-Web</a> <span class="badge badge-low">LOW</span></h3><p class="meta">Next.js · 20 MB · 1 endpoint</p><p>La-Z-Boy sales dashboard with AWS Bedrock chat.</p></div>
+        <div class="repo-card"><h3><a href="repos/builder-echo-hub/index.html">Builder-echo-hub</a> <span class="badge badge-none">NO API</span></h3><p class="meta">Vite frontend · 2.2 MB · 0 endpoints</p><p>Frontend-only Vite application.</p></div>
+        <div class="repo-card"><h3><a href="repos/nicklpay-digital-assistant/index.html">nicklpay-digital-assistant</a> <span class="badge badge-none">NO API</span></h3><p class="meta">React (CRA) · 1.5 MB · 0 endpoints</p><p>AWS Bedrock client frontend.</p></div>
+        <div class="repo-card"><h3><a href="repos/lzb-dashboard/index.html">LZB-Dashboard</a> <span class="badge badge-none">NO API</span></h3><p class="meta">Python Streamlit · 148 MB · 0 endpoints</p><p>Data visualization dashboard.</p></div>
+        <div class="repo-card"><h3><a href="repos/nicklpay-dash/index.html">NicklpayDash</a> <span class="badge badge-none">EMPTY</span></h3><p class="meta">— · 124 KB · 0 endpoints</p><p>Empty repository.</p></div>
+        <div class="repo-card"><h3><a href="repos/devops/index.html">devops</a> <span class="badge badge-none">NO API</span></h3><p class="meta">Ansible · 396 KB · 0 endpoints</p><p>Deployment infrastructure configs.</p></div>
+        <div class="repo-card"><h3><a href="repos/mobile/index.html">mobile</a> <span class="badge badge-none">CONSUMER</span></h3><p class="meta">React Native · 5.4 MB</p><p>Consumes pyromart Smart API + Authorize.net.</p></div>
+        <div class="repo-card"><h3><a href="repos/mobile-pos/index.html">mobile-POS</a> <span class="badge badge-none">CONSUMER</span></h3><p class="meta">React Native RTK · 12 MB</p><p>Consumes pyromart Smart API for POS.</p></div>
+        <div class="repo-card"><h3><a href="repos/customer-app/index.html">CustomerApp</a> <span class="badge badge-none">CONSUMER</span></h3><p class="meta">React Native · 114 MB</p><p>Consumer mobile app, 28+ Smart API entities.</p></div>
+        <div class="repo-card"><h3><a href="repos/vendor-app/index.html">VendorApp</a> <span class="badge badge-none">CONSUMER</span></h3><p class="meta">React Native · 94 MB</p><p>Vendor mobile app, 17+ Vn* API entities.</p></div>
+        <div class="repo-card"><h3><a href="repos/web-pos/index.html">web-POS</a> <span class="badge badge-none">CONSUMER</span></h3><p class="meta">React Native Expo · 19 MB</p><p>Web POS app, consumes Smart API.</p></div>
+        <div class="repo-card"><h3><a href="repos/tab-pos/index.html">tab-POS</a> <span class="badge badge-none">CONSUMER</span></h3><p class="meta">React Native Expo · 18 MB</p><p>Tablet POS app, consumes Smart API.</p></div>
+        <div class="repo-card"><h3><a href="repos/dillpixel-pos/index.html">DillPixelPOS</a> <span class="badge badge-none">CONSUMER</span></h3><p class="meta">React Native · 73 MB</p><p>Paytrace POS app, consumes Paytrace API.</p></div>
+    </div>
+
+    <h2>Feasibility Assessment</h2>
+    <p><strong>Can this be completed in under 1 week? YES — 5 days estimated.</strong></p>
+    <p>Endpoint discovery is complete. Remaining: deep per-entity PHP scan (2 days), scan remaining repos (0.5 days), compile customer-ready docs (1.5 days), final review (1 day).</p>
+    
+    <h3>What we need from the customer:</h3>
+    <ul style="margin-left: 1.5rem;">
+        <li>Production API base URL (if different from dev.pyromart.com)</li>
+        <li>API credentials for live endpoint verification</li>
+        <li>Any existing API docs or Postman collections</li>
+        <li>Confirmation: is api.php the public API and sapi.php the mobile app API?</li>
+    </ul>
+
+    <div class="footer">
+        <p>Generated by Prometheus 🔥 with Orion ⭐ · 2026-07-07 · <a href="https://github.com/ConferInc/nickl-api-docs">ConferInc/nickl-api-docs</a></p>
+    </div>
+</div>
+</body>
+</html>
